@@ -1,0 +1,9 @@
+node_modules/
+archive/
+__pycache__/
+*.log
+.DS_Store
+test/tex.jpg
+test/finish.py
+test/patch*.py
+dist/dev/

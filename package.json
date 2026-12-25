@@ -1,0 +1,15 @@
+{
+ "name": "beyond-the-rim",
+ "version": "0.3.0",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "node build.mjs",
+  "test": "node test/sim.mjs",
+  "people": "/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P blender/people.py"
+ },
+ "dependencies": {
+  "esbuild": "^0.28.2",
+  "three": "^0.188.0"
+ }
+}
