@@ -1,4 +1,4 @@
-# Beyond the Rim: design notes (0.3)
+# Beyond the Rim: design notes (0.4)
 **An original game.** Its own galaxy, names, characters, ships, art, writing and sound. It borrows only the general feel of
 space-outlaw stories: take jobs, fix up a ship, build a name. Do not add names, characters, ships, props, logos, lines or
 lookalikes from existing films or games. (Dax was remodelled on 2026-12-25 because the first look sat too close to a film villain.)
@@ -24,6 +24,17 @@ some should be let go. Also smuggling, heists, salvage and parcels. Seven Tales 
 ## My picks, change anytime
 Keyboard, mouse and controller; one save; sharpness adjusts itself to hold a smooth picture; rain and night on Caldrith.
 
+## Added in 0.4 (2026-12-25, "make it better" again)
+- Everybody rebuilt. `blender/sculpt.py` is a small sculpting kit (distance fields, meshed at about 1.5 mm, exact normals, soft contact
+  shade). `blender/folk.py` holds heads, hair, clothes, boots and gloves. `sh blender/people.sh` rebuilds people in about 45 s and
+  reuses finished pieces from `blender/__pycache__/sculpt`.
+- Six human faces plus Dax's own, six hairstyles, beard, brows, eye colors, varied width. Orrim, gill-necks and Mosk resculpted.
+- Eyes move, blink, and settle on you when you are close. Bones added: eyeL/R, lidL/R (heads share one eye position so this works).
+- Coats have lapels, plackets, pocket flaps, cuffs and folds. Leather, cloth, skin and hair are now different surfaces in the shader.
+- Street life: people pair up, face each other and talk with their hands. A few pairs are already talking when you arrive.
+- The lantern lifts a little in conversations so faces read.
+- Source before this version: `archive/0.3-src`.
+
 ## Added in 0.3 (2026-12-25, Kyle: "make it better")
 - Hunt: knowing two traits makes the lens show the target's recent footprints (38 s). Targets who would run get wary if you run,
   aim or hold the lens near them: they look back, then bolt. New lesson "Easy does it".
@@ -34,6 +45,12 @@ Keyboard, mouse and controller; one save; sharpness adjusts itself to hold a smo
 - Fixes: character models freed when leaving a place; sound off on the cover stays off; stale enemy paths after a knockout;
   divide by zero when someone stands on you; lesson card no longer covers the radio.
 - Source before this version: `archive/0.2-src`.
+
+## Test results (0.4)
+- Rules only: same numbers as 0.3. Robot (page opened with `?bot`): 12 of 12 won, 20 to 30 min, one stall caused by a chatting pair
+  in front of the contract board. Fixed (boards and ships win the E key, nobody lingers there); then 3 of 3 won, no stalls.
+- Frame time at 1638x1228 on this Mac: 14 to 20 ms in most places, Morrow Fen 18 to 27 (scenery, not people).
+- Not tested: a person playing a whole run, a real controller, other computers or browsers.
 
 ## Test results (0.3)
 - Rules only, 400 runs each, unchanged: good 35.7 min, okay 52.3, poor 75.4.

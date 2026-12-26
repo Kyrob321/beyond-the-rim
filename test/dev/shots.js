@@ -1,0 +1,2 @@
+// load the helpers and set up quick outfits
+window.lineup=async(n,...a)=>{const J=BTR.G.JUNO,L={me:[J],body:[J,{kind:'human',coat:'coat_short',hue:'red',top:'hood'},{kind:'human',coat:'robe',hue:'teal'},{kind:'tusk',coat:'coat_short',hue:'ochre'},{kind:'human',coat:'coat_long',hue:'plum',mask:1,carry:'pack'}],face:[{kind:'human',face:'h_human2'},{kind:'tusk'},{kind:'human',face:'h_human5'}]};return faces(L[n].map(x=>x.parts?{parts:x.parts,col:x.col}:x),...a)};

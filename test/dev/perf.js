@@ -1,0 +1,2 @@
+// real frame cost: draw, then force the picture to finish. perf(n) -> average ms at the current view
+window.perf=async(n=40)=>{const{E}=BTR,g=E.R.getContext(),b=new Uint8Array(4),t=[];for(let i=0;i<n+6;i++){const a=performance.now();BTR.tick(1/60,true);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);if(i>5)t.push(performance.now()-a);if(i%8===0)await new Promise(r=>setTimeout(r,0))}t.sort((a,b)=>a-b);return JSON.stringify({mid:+t[n>>1].toFixed(1),slow:+t[n*.95|0].toFixed(1),tris:E.R.info.render.triangles,calls:E.R.info.render.calls,size:[E.canvas.width,E.canvas.height]})};

@@ -43,7 +43,7 @@ window.runBot = async (limit = 5400, skill = 1, step = 1 / 20) => {
       const now = s.at + s.day + s.jobs.map(j => j.id + j.st + Object.keys(j.t?.known || {}).length + (j.found || 0)) + s.cr;
       if (now !== key) { key = now; since = T; }
       else if (T - since > 240) {
-        L.stuck++; (L.stuckAt ??= []).push([trail.slice(-7).join(' ~ '), s.at, B.ui, s.jobs.map(j => j.type + j.st).join(), B.act?.label || '', 'goal ' + fk, goal.map(n => +n.toFixed(1)).join(), 'me ' + [G.me().pos.x, G.me().pos.z].map(n => +n.toFixed(1)).join(), s.stage + ' duel ' + (F.duel ? F.duel.mood : 'none') + ' id ' + mine + '/' + window.botId, 'warden ' + F.warden.toFixed(2), 'foes ' + F.list.filter(p => !p.down && (p.mood === 'hostile' || p.mood === 'flee')).map(p => p.role + ':' + p.mood + ':' + p.pos.distanceTo(G.me().pos).toFixed(0)).join(' ')].join('|'));
+        L.stuck++; (L.stuckAt ??= []).push([trail.slice(-7).join(' ~ '), s.at, B.ui, s.jobs.map(j => j.type + j.st).join(), B.act?.label || '', 'goal ' + fk, goal.map(n => +n.toFixed(1)).join(), 'me ' + [G.me()?.pos.x ?? 0, G.me()?.pos.z ?? 0].map(n => +n.toFixed(1)).join(), s.stage + ' duel ' + (F.duel ? F.duel.mood : 'none') + ' id ' + mine + '/' + window.botId, 'warden ' + F.warden.toFixed(2), 'foes ' + F.list.filter(p => !p.down && (p.mood === 'hostile' || p.mood === 'flee')).map(p => p.role + ':' + p.mood + ':' + p.pos.distanceTo(G.me().pos).toFixed(0)).join(' ')].join('|'));
         since = T; const l = E.W.pts.land?.[0];
         if (l && G.me()) G.me().pos.set(l.x, E.floorAt(l.x, -l.y), -l.y);
         if (B.ui) B.close();
